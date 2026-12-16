@@ -41,6 +41,8 @@ public class PlayerController : MonoBehaviour
     public float fireRate = 0.5f; // Time between each shot
     private float nextFireTime = 0f; // Time of the next allowed shot
 
+    public AudioSource jumpSound;
+    public AudioSource gameoverSound;
 
     
 
@@ -77,6 +79,7 @@ public class PlayerController : MonoBehaviour
             if (Input.GetButtonDown("Jump"))
             {
                 Jump(jumpForce);
+                jumpSound.Play();
             }
         }
         else
@@ -84,6 +87,7 @@ public class PlayerController : MonoBehaviour
             if (canDoubleJump && Input.GetButtonDown("Jump"))
             {
                 Jump(doubleJumpForce);
+                jumpSound.Play();
                 canDoubleJump = false; // Disable double jump until grounded again
             }
         }
@@ -186,6 +190,7 @@ public class PlayerController : MonoBehaviour
     {
         if(collision.gameObject.tag == "killzone")
         {
+            gameoverSound.Play();
             GameManager.instance.Death();
         }
     }
