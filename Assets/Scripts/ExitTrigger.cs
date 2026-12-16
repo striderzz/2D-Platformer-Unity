@@ -5,9 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class ExitTrigger : MonoBehaviour
 {
+    public AudioSource victorySound;
     //public Animator anim;
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        victorySound.Play();
         if (collision.gameObject.tag == "Player")
         {
             StartCoroutine("LevelExit");

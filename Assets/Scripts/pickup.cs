@@ -8,6 +8,7 @@ public class pickup : MonoBehaviour
 
     public pickupType pt;
     [SerializeField] GameObject PickupEffect;
+    public AudioSource coinSound;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -18,6 +19,8 @@ public class pickup : MonoBehaviour
                 GameManager.instance.IncrementCoinCount();
            
                 Instantiate(PickupEffect, transform.position, Quaternion.identity);
+
+                coinSound.Play();
 
                 Destroy(this.gameObject,0.2f);
                 
